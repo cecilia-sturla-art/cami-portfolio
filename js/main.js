@@ -1,29 +1,57 @@
+// NAVEGACIÓN VERTICAL
 
-// =================================
-// VENTANA FLOTANTE - ABOUT ME
-// =================================
+const scrollButton = document.getElementById("scroll-toggle");
+const scrollArrow = document.getElementById("scroll-arrow");
 
-// Elementos HTML
-/*const aboutTrigger = document.getElementById("about-trigger");
-const aboutWindow = document.getElementById("about-window");
+let scrollDirection = "down";
 
-const closeWindow = document.getElementById("close-window");
-const minimizeWindow = document.getElementById("minimize-window");
+// Detectar los extremos de la página
+function updateScrollDirection() {
 
+    const scrollPosition = window.scrollY;
+    const windowHeight = window.innerHeight;
+    const pageHeight = document.documentElement.scrollHeight;
 
-// Abrir ventana
-aboutTrigger.addEventListener("click", function() {
-    aboutWindow.style.display = "block";
+    // Llegamos al final
+    if (scrollPosition + windowHeight >= pageHeight - 10) {
+        scrollDirection = "up";
+        scrollArrow.textContent = "↑";
+        scrollButton.setAttribute("aria-label", "Subir por la página");
+    }
+
+    // Volvimos al inicio
+    else if (scrollPosition <= 10) {
+        scrollDirection = "down";
+        scrollArrow.textContent = "↓";
+        scrollButton.setAttribute("aria-label", "Bajar por la página");
+    }
+}
+
+// Acción del botón
+scrollButton.addEventListener("click", function () {
+
+    const movement = window.innerHeight * 0.85;
+
+    if (scrollDirection === "down") {
+
+        window.scrollBy({
+            top: movement,
+            behavior: "smooth"
+        });
+
+    } else {
+
+        window.scrollBy({
+            top: -movement,
+            behavior: "smooth"
+        });
+
+    }
+
 });
 
+// Detectar el desplazamiento
+window.addEventListener("scroll", updateScrollDirection);
 
-// Cerrar ventana
-closeWindow.addEventListener("click", function() {
-    aboutWindow.style.display = "none";
-});
-
-
-// Minimizar ventana
-minimizeWindow.addEventListener("click", function() {
-    aboutWindow.style.display = "none";
-});
+// Comprobar posición inicial
+updateScrollDirection();
