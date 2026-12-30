@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editorial & Art Direction | Camila</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="editorial-page">
+
+        <a class="editorial-back" href="index.html">
+            ← Volver al inicio
+        </a>
+
+        <article class="editorial-project">
+
+            <!-- INTRODUCCIÓN -->
+
+            <header class="editorial-heading">
+                <h1>Editorial</h1>
+                <span class="editorial-category">
+                    EDITORIAL & ART DIRECTION
+                </span>
+            </header>
+
+            <section class="editorial-intro">
+
+                <div class="editorial-cover">
+                    <img
+                        src="assets/editorial/portada-moka.png"
+                        alt="Portada de la revista MOKA">
+                </div>
+
+                <div class="editorial-intro-content">
+
+                    <span class="editorial-label">
+                        INDEPENDENT ART MAGAZINE
+                    </span>
+
+                    <h2>MOKA<span>.</span></h2>
+
+                    <p>
+                        MOKA es una revista cultural independiente dedicada al cine,
+                        la literatura, la fotografía y las artes visuales.
+                        A través de la dirección creativa y el diseño editorial,
+                        desarrollo un lenguaje gráfico que combina tipografía,
+                        fotografía, collage y composición para acompañar la
+                        identidad de cada contenido.
+                    </p>
+
+                    <span class="editorial-year">
+                        EDITORIAL PROJECT / 2026
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- COLECCIÓN DE REVISTAS -->
+
+            <section class="editorial-magazines">
+
+                <div class="editorial-section-heading">
+                    <span>01 / THE COLLECTION</span>
+                    <h2>Explore the editions</h2>
+                    <p>
+                        Two publications. Two different perspectives.
+                    </p>
+                </div>
+
+                <div class="magazine-collection">
+
+                    <!-- MOKA 01 -->
+
+                    <div class="magazine-item">
+
+                        <button
+                            class="magazine-object"
+                            type="button"
+                            aria-label="MOKA 01: retirar el envoltorio">
+
+                            <div class="magazine-closed">
+
+                                <img
+                                    class="magazine-cover"
+                                    src="assets/editorial/moka01_portada.png"
+                                    alt="Portada de MOKA 01">
+
+                                <div class="magazine-film">
+                                    <div class="film-holes"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="magazine-spread">
+
+                                <img
+                                    src="assets/editorial/moka01_pagina01.png"
+                                    alt="Primera página interior de MOKA 01">
+
+                                <img
+                                    src="assets/editorial/moka01_pagina02.png"
+                                    alt="Segunda página interior de MOKA 01">
+
+                            </div>
+
+                        </button>
+
+                        <div class="magazine-caption">
+                            <span>MOKA — Nº 01</span>
+                            <span class="magazine-instruction">
+                                CLICK TO UNWRAP
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- MOKA 02 -->
+
+                    <div class="magazine-item">
+
+                        <button
+                            class="magazine-object"
+                            type="button"
+                            aria-label="MOKA 02: retirar el envoltorio">
+
+                            <div class="magazine-closed">
+
+                                <img
+                                    class="magazine-cover"
+                                    src="assets/editorial/moka02_portada.png"
+                                    alt="Portada de MOKA 02">
+
+                                <div class="magazine-film">
+                                    <div class="film-holes"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="magazine-spread">
+
+                                <img
+                                    src="assets/editorial/moka02_pagina01.png"
+                                    alt="Primera página interior de MOKA 02">
+
+                                <img
+                                    src="assets/editorial/moka02_pagina02.png"
+                                    alt="Segunda página interior de MOKA 02">
+
+                            </div>
+
+                        </button>
+
+                        <div class="magazine-caption">
+                            <span>MOKA — Nº 02</span>
+                            <span class="magazine-instruction">
+                                CLICK TO UNWRAP
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MAKEOVER / PROCESO CREATIVO -->
+
+            <section class="editorial-makeover">
+
+                <div class="makeover-heading">
+
+                    <span>02 / THE PROCESS</span>
+
+                    <h2>From concept to creation.</h2>
+
+                    <p>
+                        A closer look at the creative process behind
+                        MOKA's visual transformation.
+                    </p>
+
+                </div>
+
+                <div class="makeover-video">
+
+                    <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="auto">
+
+                        <source
+                            src="assets/editorial/makeover.mp4"
+                            type="video/mp4">
+
+                        Tu navegador no puede reproducir este video.
+
+                    </video>
+
+                </div>
+
+                <div class="makeover-caption">
+                    <span>MOKA — EDITORIAL REDESIGN</span>
+                    <span>BEHIND THE SCENES</span>
+                </div>
+
+            </section>
+
+        </article>
+
+    </main>
+
+
+    <!-- INTERACCIONES DE LAS REVISTAS -->
+
+    <script>
+
+        document.querySelectorAll(".magazine-item").forEach(item => {
+
+            const magazine = item.querySelector(".magazine-object");
+            const instruction = item.querySelector(".magazine-instruction");
+
+            let state = 0;
+
+            magazine.addEventListener("click", () => {
+
+                state = (state + 1) % 3;
+
+                magazine.classList.toggle("is-unwrapped", state >= 1);
+                magazine.classList.toggle("is-open", state === 2);
+
+                if (state === 0) {
+                    instruction.textContent = "CLICK TO UNWRAP";
+                    magazine.setAttribute(
+                        "aria-label",
+                        "MOKA: retirar el envoltorio"
+                    );
+                }
+
+                if (state === 1) {
+                    instruction.textContent = "CLICK TO OPEN";
+                    magazine.setAttribute(
+                        "aria-label",
+                        "MOKA: abrir la revista"
+                    );
+                }
+
+                if (state === 2) {
+                    instruction.textContent = "CLICK TO CLOSE";
+                    magazine.setAttribute(
+                        "aria-label",
+                        "MOKA: cerrar la revista"
+                    );
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
