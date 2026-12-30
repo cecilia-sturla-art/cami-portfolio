@@ -55,3 +55,46 @@ window.addEventListener("scroll", updateScrollDirection);
 
 // Comprobar posición inicial
 updateScrollDirection();
+
+
+document.querySelectorAll(".magazine-item").forEach(item => {
+
+    const magazine = item.querySelector(".magazine-object");
+    const instruction = item.querySelector(".magazine-instruction");
+
+    let state = 0;
+
+    magazine.addEventListener("click", () => {
+
+        state = (state + 1) % 3;
+
+        magazine.classList.toggle("is-unwrapped", state >= 1);
+        magazine.classList.toggle("is-open", state === 2);
+
+        if (state === 0) {
+            instruction.textContent = "CLICK TO UNWRAP";
+            magazine.setAttribute(
+                "aria-label",
+                "Retirar el envoltorio de la revista"
+            );
+        }
+
+        if (state === 1) {
+            instruction.textContent = "CLICK TO OPEN";
+            magazine.setAttribute(
+                "aria-label",
+                "Abrir la revista y ver sus páginas"
+            );
+        }
+
+        if (state === 2) {
+            instruction.textContent = "CLICK TO CLOSE";
+            magazine.setAttribute(
+                "aria-label",
+                "Cerrar la revista"
+            );
+        }
+
+    });
+
+});
